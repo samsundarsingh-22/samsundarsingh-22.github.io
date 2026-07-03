@@ -22,21 +22,48 @@ function Home() {
             Hi, I'm <span className="text-blue-600">Sam Sundar Singh</span> 👋
           </h1>
           <h2 className="text-xl md:text-2xl text-gray-800">
-            PhD Research Scholar – IISc Bangalore
+            PhD Candidate, Department of Management Studies – IISc Bangalore
           </h2>
           <p className="text-md md:text-lg text-gray-600 max-w-xl">
-            I specialise in Irrigation Economics, Agricultural Water Valuation, and Geospatial Analytics for Public Policy.
+            I specialise in Irrigation Economics, Agricultural Water Valuation, the Water–Energy–Food Nexus,
+            and Geospatial Analytics for Public Policy.
           </p>
 
-          {/* 🔗 LinkedIn */}
-          <div className="pt-2">
+          {/* 🏷️ Identity tags */}
+          <div className="flex flex-wrap justify-center md:justify-start gap-2 max-w-xl">
+            {[
+              "Environmental & Resource Economics",
+              "Sustainability Education",
+              "Water & Climate Policy",
+              "Quantitative Methods",
+              "GIS & Data Analytics",
+            ].map((tag) => (
+              <span
+                key={tag}
+                className="text-sm font-medium text-blue-800 bg-blue-100 rounded-full px-3 py-1"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          {/* 🔗 Links */}
+          <div className="pt-2 flex items-center justify-center md:justify-start gap-5">
             <a
               href="https://www.linkedin.com/in/sam-sundar-singh-e/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block text-blue-700 hover:text-blue-900 text-3xl"
+              aria-label="LinkedIn"
             >
               <FaLinkedin />
+            </a>
+            <a
+              href={process.env.PUBLIC_URL + "/Sam_Sundar_Singh_CV.pdf"}
+              download
+              className="inline-flex items-center gap-2 text-blue-700 hover:text-blue-900 font-semibold border border-blue-700 hover:bg-blue-50 rounded-md px-4 py-2 text-base"
+            >
+              Download CV
             </a>
           </div>
         </div>
