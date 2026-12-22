@@ -9,10 +9,11 @@ import Research from "./components/Research";
 import Publications from "./components/Publications";
 import Teaching from "./components/Teaching";
 import Gallery from "./components/Gallery";
+import { Events } from "./components/Events";
 import VisitorCounts from "./components/VisitorCounts";
 import pages from "./pages.json";
 
-const views = { Home, About, Contact, Research, Publications, Teaching, Gallery };
+const views = { Home, About, Contact, Research, Publications, Teaching, Gallery, "Events & News": Events };
 
 function Page() {
   const { pathname, hash } = useLocation();

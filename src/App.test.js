@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import App from "./App";
 import pages from "./pages.json";
 
@@ -22,7 +22,13 @@ test.each(["/", "/contact/", "/gallery/"])("%s includes both social accounts", p
   expect(screen.getByRole("link", {name: "Instagram"})).toHaveAttribute("href", "https://www.instagram.com/samsundarsingh_22/");
 });
 
+afterEach(() => {
+  jest.useRealTimers();
+});
+
 test("the homepage announces the PhD defence and lets visitors pause the marquee", () => {
+  jest.useFakeTimers();
+  jest.setSystemTime(new Date("2026-12-27T10:00:00+05:30"));
   window.history.replaceState({}, "", "/");
   render(<App />);
   const box = screen.getByRole("region", {name: "News and updates"});
@@ -36,17 +42,35 @@ test("the homepage announces the PhD defence and lets visitors pause the marquee
   fireEvent.click(news.getByRole("button", {name: "Resume announcement"}));
   expect(box.querySelector(".news-track").style.animationPlayState).toBe("");
   const link = news.getByRole("link", {name: "Invitation & abstract"});
-  expect(link).toHaveAttribute("href", "/#phd-defence");
-  expect(news.getByText("Abstract")).not.toBeVisible();
+  expect(link).toHaveAttribute("href", "/events/#phd-defence");
+  expect(news.queryByText("Abstract")).toBeNull();
   fireEvent.click(link);
-  expect(news.getByText("Abstract")).toBeVisible();
-  expect(news.queryByRole("button", {name: "Pause announcement"})).toBeNull();
+  expect(screen.getByText("Abstract")).toBeVisible();
+  expect(screen.queryByRole("button", {name: "Pause announcement"})).toBeNull();
 });
 
-test("the defence invitation can be opened directly and closed", () => {
+test("the homepage expires on an open tab at 11 am IST but the archive remains", () => {
+  jest.useFakeTimers();
+  jest.setSystemTime(new Date("2026-12-29T10:59:59+05:30"));
+  window.history.replaceState({}, "", "/");
+  render(<App />);
+  expect(screen.getByText("News and updates")).toBeVisible();
+  act(() => jest.advanceTimersByTime(1000));
+  expect(screen.queryByText("News and updates")).toBeNull();
+  fireEvent.click(screen.getByRole("link", {name: "Events & News"}));
+  expect(screen.getByText("Open oral presentation")).toBeVisible();
+  expect(screen.getByText("Abstract")).toBeVisible();
+});
+
+test("the original defence link redirects to the full permanent invitation after expiry", () => {
+  jest.useFakeTimers();
+  jest.setSystemTime(new Date("2027-01-01T00:00:00Z"));
   window.history.replaceState({}, "", "/#phd-defence");
   render(<App />);
-  const notice = screen.getByRole("article", {name: "Open oral presentation"});
+  expect(window.location.pathname).toBe("/events/");
+  expect(window.location.hash).toBe("#phd-defence");
+  const notice = screen.getByRole("article", {name: "PhD defence"});
+  expect(notice).toHaveFocus();
   expect(notice).toHaveTextContent("Mr. Sam Sundar Singh E.");
   expect(notice).toHaveTextContent("Prof. Parthasarathy Ramachandran");
   expect(notice).toHaveTextContent("Meeting Room (Room No. 105)");
@@ -54,8 +78,8 @@ test("the defence invitation can be opened directly and closed", () => {
   expect(notice).toHaveTextContent("2017–18 to 2021–22");
   expect(notice).toHaveTextContent("local groundwater and irrigation infrastructure conditions.");
   expect(notice).toHaveTextContent("All are welcome");
-  fireEvent.click(screen.getByRole("link", {name: "Close invitation"}));
-  expect(notice).not.toBeVisible();
+  fireEvent.click(screen.getByRole("link", {name: "Back to homepage"}));
+  expect(screen.queryByText("News and updates")).toBeNull();
   expect(window.location.hash).toBe("");
 });
 

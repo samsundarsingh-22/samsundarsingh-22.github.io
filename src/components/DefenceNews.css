@@ -44,10 +44,12 @@
 .news-track {
   display: flex;
   width: max-content;
+  min-width: 200%;
   animation: defence-scroll 46s linear 3s infinite;
 }
-.news-track > div { display: flex; align-items: center; white-space: nowrap; }
-.news-track > div > *::after { content: "·"; color: var(--blue); margin-inline: 1.15rem; font-weight: 700; }
+.news-track > div { display: flex; flex: 1; align-items: center; white-space: nowrap; }
+.news-message { display: flex; align-items: center; }
+.news-message > *::after { content: "·"; color: var(--blue); margin-inline: 1.15rem; font-weight: 700; }
 @keyframes defence-scroll { to { transform: translateX(-50%); } }
 @media (hover: hover) {
   .news-window:hover .news-track { animation-play-state: paused; }
@@ -63,6 +65,27 @@
 .news-marquee button:hover { background: #dfebff; }
 .news-marquee button svg { fill: currentColor; width: 17px; height: 17px; }
 
+.events-archive { padding-block: 36px 54px; }
+.archive-entry {
+  margin-bottom: 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.entry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px clamp(16px, 3vw, 36px);
+  background: var(--soft);
+  border-radius: 14px 14px 0 0;
+}
+.entry-heading h2 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); }
+.entry-heading .text-link { gap: 6px; }
+.entry-body { padding: 24px clamp(16px, 3vw, 36px); }
+.entry-body .defence-time { flex-wrap: wrap; margin-bottom: 14px; }
+.entry-body p { max-width: 76ch; }
 #defence-invitation {
   border-top: 1px solid var(--line);
   padding: clamp(24px, 3.5vw, 48px) 6%;
@@ -130,9 +153,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .news-marquee { padding: 12px 16px; }
-  .news-track { width: auto; animation: none; }
-  .news-track > div { display: block; white-space: normal; }
-  .news-track > div > *::after { margin-inline: .45rem; }
-  .news-track > div > :last-child::after { content: none; }
+  .news-track { min-width: 0; width: auto; animation: none; }
+  .news-track > div, .news-message { display: block; white-space: normal; }
+  .news-message > *::after { margin-inline: .45rem; }
+  .news-message > :last-child::after { content: none; }
   .news-track > div[aria-hidden], .news-marquee button { display: none; }
 }

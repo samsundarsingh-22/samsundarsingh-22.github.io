@@ -42,7 +42,7 @@ header { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom:
 .nav, .brand, nav, .actions, .section-head, footer .wrap, .filters, .jump { display: flex; align-items: center; }
 .nav { height: var(--head); justify-content: space-between; }
 .brand { font-weight: 700; font-size: 21px; letter-spacing: -.045em; color: var(--navy); gap: 11px; white-space: nowrap; }
-nav { gap: clamp(20px, 2.2vw, 37px); }
+nav { gap: clamp(16px, 1.55vw, 24px); }
 nav > a:not(.button) { position: relative; padding: 9px 0; color: var(--ink); font-size: 15px; font-weight: 550; }
 nav > a.active:not(.button), nav > a:not(.button):hover { color: var(--blue); }
 nav > a.active:after { content: ""; height: 2.5px; position: absolute; bottom: 1px; background: var(--blue); left: 0; right: 0; }
@@ -175,8 +175,8 @@ footer .wrap { gap: 25px; padding-block: 29px; font-size: 14px; color: var(--mut
 footer span { margin-right: auto; }
 footer a { font-size: 14px; }
 
-@media (max-width: 1190px) {
-  nav { gap: 18px; }
+@media (max-width: 1260px) {
+  nav { gap: 16px; }
 }
 @media (max-width: 1120px) {
   .wrap { width: 91%; }
@@ -187,7 +187,7 @@ footer a { font-size: 14px; }
   .hero-layout { grid-template-columns: 58% 42%; }
   .lead { max-width: 95%; }
 }
-@media (max-width: 1040px) {
+@media (max-width: 1210px) {
   :root { --head: 68px; }
   .menu { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; font-size: 27px; color: var(--blue); }
   nav { display: none; position: absolute; left: 0; top: 100%; width: 100%; padding: 12px 5% 26px; background: #fff; box-shadow: 0 12px 14px #15305612; border-top: 1px solid var(--line); max-height: calc(100dvh - var(--head)); overflow: auto; }
