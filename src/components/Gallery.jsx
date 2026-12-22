@@ -79,6 +79,20 @@ const photos = [
     alt: "Sam and a host holding a ribboned presentation box beside a whiteboard.", position: "50% 50%",
   },
   {
+    id: "ooty-recharge-poster", category: "Conferences", title: "Dug well recharge poster, Ooty 2019",
+    alt: "Our conference poster showing how a filtration pit in red loamy soil can channel rainwater into a dug well.",
+    position: "38% 50%", poster: true,
+  },
+  {
+    id: "ooty-poster-session", category: "Conferences", title: "At the Ooty poster session",
+    alt: "Sam in an orange jacket beside our poster at the 2019 Soil Conservation Society of India conference in Ooty.",
+  },
+  {
+    id: "chennai-visit", category: "Life & travel", title: "A visit to Chennai Harbour",
+    alt: "Sam in front of a large white dome at Chennai Harbour in 2017.",
+    position: "50% 88%",
+  },
+  {
     id: "classroom", category: "Teaching", title: "A classroom discussion",
     alt: "Sam speaking into a microphone among students in a tiered lecture hall.", position: "50% 80%",
   },
@@ -149,8 +163,8 @@ export default function Gallery() {
           <div aria-live="polite" aria-atomic="true">
             {current.title}
             {current.awards && <Link to="/about/#awards">Awards and research support</Link>}
-            {current.clipping && <a href={"/photos/" + current.id + ".webp"} target="_blank" rel="noreferrer">
-              Read the full clipping (Kannada)
+            {(current.clipping || current.poster) && <a href={"/photos/" + current.id + ".webp"} target="_blank" rel="noreferrer">
+              {current.poster ? "View full-size poster" : "Read the full clipping (Kannada)"}
             </a>}
             {visible.length > 1 && <span>{index + 1} / {visible.length}</span>}
           </div>
