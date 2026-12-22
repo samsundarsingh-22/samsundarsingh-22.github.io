@@ -26,19 +26,23 @@ test("the gallery filters academic photos and the Meteor 350 by activity", () =>
   window.history.replaceState({}, "", "/gallery/");
   render(<App />);
   const photos = () => screen.getAllByRole("button", {name: /^View photo:/});
-  expect(photos()).toHaveLength(13);
-  for (const category of ["Teaching", "Conferences", "Talks & workshops"]) {
+  expect(photos()).toHaveLength(17);
+  for (const [category, count] of [["Teaching", 4], ["Conferences", 5], ["Talks & workshops", 5], ["Awards & press", 2]]) {
     const button = screen.getByRole("button", {name: category});
     fireEvent.click(button);
     expect(button).toHaveAttribute("aria-pressed", "true");
-    expect(photos()).toHaveLength(4);
+    expect(photos()).toHaveLength(count);
   }
+  expect(screen.getByRole("button", {name: /DST GeoInnovate/})).toBeVisible();
+  expect(screen.getByRole("button", {name: /Akshaya College/})).toBeVisible();
   fireEvent.click(screen.getByRole("button", {name: "On the road"}));
   expect(photos()).toHaveLength(1);
   expect(screen.getByRole("status")).toHaveTextContent("1 photo");
   expect(screen.getByAltText(/blue Royal Enfield Meteor 350/)).toHaveAttribute("src", "/photos/thumb-meteor-350.webp");
   fireEvent.click(screen.getByRole("button", {name: "All photos"}));
-  expect(photos()).toHaveLength(13);
+  expect(photos()).toHaveLength(17);
+  expect(screen.getByRole("button", {name: /National Water Policy at IISc/})).toBeVisible();
+  expect(screen.getByRole("button", {name: /AERNA 2024/})).toBeVisible();
 });
 
 test("reviewed manuscripts are not listed as published", () => {

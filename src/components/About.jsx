@@ -18,7 +18,7 @@ export default function About() {
         <Heading>Fieldwork and internships</Heading>
         <Rows items={fieldwork} />
       </section>
-      <section className="part">
+      <section className="part" id="awards" tabIndex="-1">
         <Heading>Awards and research support</Heading><Rows items={awards} />
       </section>
       <section className="part">

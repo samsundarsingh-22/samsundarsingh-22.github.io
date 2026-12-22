@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { FiChevronLeft, FiChevronRight, FiMaximize2, FiX } from "react-icons/fi";
 import { Intro, SocialLinks } from "./Shared";
 import "./Gallery.css";
@@ -9,12 +10,21 @@ const photos = [
     alt: "Sam presenting his research at a lectern at IIT Roorkee in February 2026.",
   },
   {
-    id: "wcere-group", category: "Conferences", title: "With fellow WCERE delegates",
-    alt: "Six delegates at the World Congress of Environmental and Resource Economists in Carcavelos, Portugal.",
+    id: "iisc-water-policy", category: "Talks & workshops", title: "National Water Policy at IISc",
+    alt: "Sam at an IISc lectern presenting a timeline of water pricing in India’s National Water Policy.",
   },
   {
     id: "computing-class", category: "Teaching", title: "A practical class in the computer lab",
     alt: "Sam at the front of a red brick classroom as students work at their computers.",
+  },
+  {
+    id: "geoinnovate-dst", category: "Awards & press", title: "DST GeoInnovate: national top 25",
+    alt: "Sam receiving a certificate at the Institute of Remote Sensing, Anna University.",
+    awards: true,
+  },
+  {
+    id: "wcere-group", category: "Conferences", title: "With fellow WCERE delegates",
+    alt: "Six delegates at the World Congress of Environmental and Resource Economists in Carcavelos, Portugal.",
   },
   {
     id: "water-use", category: "Talks & workshops", title: "India’s water use and irrigation pricing",
@@ -34,6 +44,11 @@ const photos = [
     alt: "Sam holding a microphone and gesturing from the panel table.", position: "50% 41%",
   },
   {
+    id: "akshaya-press", category: "Awards & press", title: "Akshaya College workshop in the press",
+    alt: "Kannada newspaper clipping from Hosa Digantha, 19 May 2024, showing Sam with workshop participants at Akshaya College, Puttur.",
+    position: "50% 31%", clipping: true,
+  },
+  {
     id: "coding-lab", category: "Teaching", title: "A programming session",
     alt: "Students following a coding demonstration on a large screen in the computer lab.",
   },
@@ -44,6 +59,11 @@ const photos = [
   {
     id: "database", category: "Teaching", title: "Teaching relational databases",
     alt: "Sam in front of a chalkboard with an example of a foreign key in SQL.",
+  },
+  {
+    id: "aerna-2024", category: "Conferences", title: "AERNA 2024 in Carcavelos, Portugal",
+    alt: "Sam’s Indian Institute of Science delegate badge and lanyard for the 2024 AERNA Conference.",
+    position: "50% 87%", awards: true,
   },
   {
     id: "memento", category: "Talks & workshops", title: "Receiving a memento",
@@ -71,7 +91,7 @@ export default function Gallery() {
 
   return <div className="gallery">
     <Intro tag="On campus and beyond" title="Gallery">
-      Photos from my classes, workshops and conferences, plus a few moments on the road.
+      Photos from my classes, workshops and travels, alongside conference highlights, awards and press coverage.
     </Intro>
     <div className="wrap gallery-body">
       <div className="filters" role="group" aria-label="Filter photos">
@@ -111,12 +131,18 @@ export default function Gallery() {
           if (Math.abs(dx) > Math.max(48, Math.abs(dy))) step(dx < 0 ? 1 : -1);
           touch.current = null;
         }}>
-          <img key={current.id} src={"/photos/" + current.id + ".webp"} alt={current.alt} />
+          <img key={current.id} src={"/photos/" + current.id + ".webp"} alt={current.alt}
+            className={current.clipping ? "press-clipping" : undefined} />
         </div>
         <div className="photo-controls">
           {visible.length > 1 && <button aria-label="Previous photo" onClick={() => step(-1)}><FiChevronLeft /></button>}
           <div aria-live="polite" aria-atomic="true">
-            {current.title}{visible.length > 1 && <span>{index + 1} / {visible.length}</span>}
+            {current.title}
+            {current.awards && <Link to="/about/#awards">Awards and research support</Link>}
+            {current.clipping && <a href={"/photos/" + current.id + ".webp"} target="_blank" rel="noreferrer">
+              Read the full clipping (Kannada)
+            </a>}
+            {visible.length > 1 && <span>{index + 1} / {visible.length}</span>}
           </div>
           {visible.length > 1 && <button aria-label="Next photo" onClick={() => step(1)}><FiChevronRight /></button>}
         </div>
