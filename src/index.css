@@ -62,8 +62,10 @@ nav > a.active:after { content: ""; height: 2.5px; position: absolute; bottom: 1
 .kicker, .feature-copy > span, .paper-meta span:last-child { display: flex; align-items: center; color: var(--blue); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; line-height: 1.4; }
 .kicker:before { content: ""; width: 33px; height: 3px; margin-right: 13px; background: #db3448; }
 .biography h1 { margin: 15px 0 12px; font-size: clamp(52px,5.22vw,75px); letter-spacing: -.049em; }
-.affiliation { display: flex; align-items: center; gap: 9px; color: #294972; font-size: 18px; font-weight: 550; }
+.affiliation { display: flex; width: fit-content; align-items: center; gap: 9px; color: #294972; font-size: 18px; font-weight: 550; }
 .affiliation svg { color: var(--blue); font-size: 23px; }
+.affiliation svg:last-child { font-size: 1em; }
+.affiliation:hover { text-decoration: underline; text-underline-offset: .2em; }
 .lead { font-size: clamp(17px,1.37vw,20px); max-width: 555px; margin: 20px 0 26px; line-height: 1.65; color: #374e69; }
 .actions { gap: 14px; }
 .profiles.compact { margin-top: 25px; display: flex; gap: clamp(8px, 4vw - 4px, 21px); flex-wrap: wrap; }
@@ -215,7 +217,7 @@ footer a { font-size: 14px; }
   .biography .kicker, .affiliation, .actions, .profiles.compact { justify-content: center; }
   .biography .kicker:before { width: 20px; margin-right: 8px; }
   .biography .kicker { font-size: clamp(9px, 2.55vw, 12px); }
-  .affiliation { font-size: 14px; gap: 5px; line-height: 1.4; }
+  .affiliation { margin-inline: auto; font-size: 14px; gap: 5px; line-height: 1.4; }
   .affiliation svg { font-size: 19px; }
   .lead { font-size: 16px; max-width: 490px; margin: 16px auto 21px; }
   .actions { flex-wrap: wrap; gap: 10px; }

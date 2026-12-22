@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiMail, FiMap, FiCode, FiArrowUpRight } from "react-icons/fi";
-import { HiOutlineLibrary } from "react-icons/hi";
-import { Contours, Heading, Profiles } from "./Shared";
+import { Contours, DepartmentProfile, Heading, Profiles } from "./Shared";
 import { NewsBox } from "./Events";
 import Landscape from "./Landscape";
 import { resources } from "../academic";
@@ -34,7 +33,7 @@ export default function Home() {
         <div className="biography">
           <div className="kicker">Agricultural &amp; resource economics</div>
           <h1>Sam Sundar Singh E</h1>
-          <p className="affiliation"><HiOutlineLibrary /> Indian Institute of Science, Bengaluru</p>
+          <DepartmentProfile className="affiliation">Indian Institute of Science, Bengaluru</DepartmentProfile>
           <p className="lead">I study how the price and reliability of irrigation water shape what farmers grow, what they earn and how they adapt to water shortages.</p>
           <div className="actions">
             <Link className="button" to="/research">Explore research <FiArrowRight /></Link>

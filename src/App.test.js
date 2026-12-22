@@ -15,6 +15,14 @@ test.each(Object.entries(pages))("%s has a working entry point and CV", (path, n
   expect(screen.getAllByText("Download CV")[0]).toHaveAttribute("href", "/Sam_Sundar_Singh_CV.pdf");
 });
 
+test.each(["/", "/contact/"])("%s links to the IISc department profile", path => {
+  window.history.replaceState({}, "", path);
+  render(<App />);
+  const profile = screen.getByTitle("IISc Department Profile");
+  expect(profile).toBeVisible();
+  expect(profile).toHaveAttribute("href", "https://mgmt.iisc.ac.in/people/students/s98");
+});
+
 test.each(["/", "/contact/", "/gallery/"])("%s includes both social accounts", path => {
   window.history.replaceState({}, "", path);
   render(<App />);

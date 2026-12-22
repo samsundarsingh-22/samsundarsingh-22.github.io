@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiArrowUpRight, FiDownload, FiGithub } from "react-icons/fi";
+import { HiOutlineLibrary } from "react-icons/hi";
 import { SiGooglescholar, SiOrcid, SiScopus, SiLinkedin, SiYoutube, SiInstagram } from "react-icons/si";
 
 export function Download({ onClick }) {
@@ -41,9 +42,17 @@ export function SocialLinks() {
   </section>;
 }
 
+export function DepartmentProfile({ className, children = "IISc Department Profile" }) {
+  return <a className={className} href="https://mgmt.iisc.ac.in/people/students/s98"
+    title="IISc Department Profile" target="_blank" rel="noreferrer">
+    <HiOutlineLibrary aria-hidden="true" />{children}<FiArrowUpRight aria-hidden="true" />
+  </a>;
+}
+
 export function Profiles({ compact = false }) {
   const links = compact ? [...profiles, ...socialProfiles] : profiles;
   return <div className={compact ? "profiles compact" : "profiles"}>
+    {!compact && <DepartmentProfile />}
     {links.map(([name, href, Icon]) => <a key={name} aria-label={name} title={name}
       href={href} target="_blank" rel="noreferrer"><Icon aria-hidden="true" />
       {!compact && <>{name} <FiArrowUpRight /></>}
