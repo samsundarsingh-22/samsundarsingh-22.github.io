@@ -1,0 +1,120 @@
+import { useRef, useState } from "react";
+import { FiChevronLeft, FiChevronRight, FiMaximize2, FiX } from "react-icons/fi";
+import { Intro } from "./Shared";
+import "./Gallery.css";
+
+const photos = [
+  {
+    id: "roorkee", category: "Conferences", title: "Roorkee Water Conclave",
+    alt: "Sam presenting his research at a lectern at IIT Roorkee in February 2026.",
+  },
+  {
+    id: "wcere-group", category: "Conferences", title: "With fellow WCERE delegates",
+    alt: "Six delegates at the World Congress of Environmental and Resource Economists in Carcavelos, Portugal.",
+  },
+  {
+    id: "computing-class", category: "Teaching", title: "A practical class in the computer lab",
+    alt: "Sam at the front of a red brick classroom as students work at their computers.",
+  },
+  {
+    id: "water-use", category: "Talks & workshops", title: "India’s water use and irrigation pricing",
+    alt: "Sam presenting a map of water stress in India during a talk on volumetric irrigation pricing.", position: "50% 64%",
+  },
+  {
+    id: "east-point", category: "Talks & workshops", title: "East Point College of Management",
+    alt: "Group portrait with faculty members outside the business lab at East Point in Bengaluru.",
+  },
+  {
+    id: "panel", category: "Talks & workshops", title: "Speaking on a panel",
+    alt: "Sam holding a microphone and gesturing from the panel table.", position: "50% 41%",
+  },
+  {
+    id: "coding-lab", category: "Teaching", title: "A programming session",
+    alt: "Students following a coding demonstration on a large screen in the computer lab.",
+  },
+  {
+    id: "wcere", category: "Conferences", title: "WCERE 2026 in Carcavelos, Portugal",
+    alt: "Sam beside the banner for the World Congress of Environmental and Resource Economists.", position: "50% 70%",
+  },
+  {
+    id: "database", category: "Teaching", title: "Teaching relational databases",
+    alt: "Sam in front of a chalkboard with an example of a foreign key in SQL.",
+  },
+  {
+    id: "memento", category: "Talks & workshops", title: "Receiving a memento",
+    alt: "Sam and a host holding a ribboned presentation box beside a whiteboard.", position: "50% 50%",
+  },
+  {
+    id: "classroom", category: "Teaching", title: "A classroom discussion",
+    alt: "Sam speaking into a microphone among students in a tiered lecture hall.", position: "50% 80%",
+  },
+  {
+    id: "wcere-badge", category: "Conferences", title: "At the World Congress",
+    alt: "A close-up of Sam wearing his WCERE 2026 conference badge.", position: "50% 0%",
+  },
+];
+const categories = ["All photos", ...new Set(photos.map(photo => photo.category))];
+
+export default function Gallery() {
+  const [filter, setFilter] = useState(categories[0]);
+  const [index, setIndex] = useState(null);
+  const viewer = useRef(null);
+  const touch = useRef(null);
+  const visible = filter === categories[0] ? photos : photos.filter(photo => photo.category === filter);
+  const current = visible[index];
+  const step = delta => setIndex(i => (i + delta + visible.length) % visible.length);
+
+  return <div className="gallery">
+    <Intro tag="Academic life" title="Gallery">
+      Photos from my classes, workshops and research presentations in India and Portugal.
+    </Intro>
+    <div className="wrap gallery-body">
+      <div className="filters" role="group" aria-label="Filter photos">
+        {categories.map(category => <button key={category} aria-pressed={filter === category}
+          onClick={() => setFilter(category)}>{category}</button>)}
+        <span role="status">{visible.length} photos</span>
+      </div>
+      <ul className="photo-grid">
+        {visible.map(({id, title, alt, position}, i) => <li key={id}>
+          <button aria-haspopup="dialog" aria-label={"View photo: " + title}
+            onClick={() => { setIndex(i); viewer.current.showModal(); }}>
+            <span className="photo-frame">
+              <img src={"/photos/thumb-" + id + ".webp"} alt={alt}
+                style={{objectPosition: position}} loading={i < 3 ? "eager" : "lazy"} />
+            </span>
+            <span className="photo-title">{title} <FiMaximize2 aria-hidden="true" /></span>
+          </button>
+        </li>)}
+      </ul>
+    </div>
+    <dialog className="photo-viewer" ref={viewer} aria-label="Photo viewer"
+      onClose={() => setIndex(null)} onKeyDown={event => {
+        if (event.key === "ArrowRight") step(1);
+        if (event.key === "ArrowLeft") step(-1);
+      }}>
+      <button className="photo-close" aria-label="Close photo" onClick={() => viewer.current.close()}><FiX /></button>
+      {current && <>
+        <div className="photo-stage" onClick={event => {
+          if (event.target === event.currentTarget) viewer.current.close();
+        }} onTouchStart={event => {
+          touch.current = event.touches.length === 1 ? event.touches[0] : null;
+        }} onTouchEnd={event => {
+          if (!touch.current) return;
+          const dx = event.changedTouches[0].clientX - touch.current.clientX;
+          const dy = event.changedTouches[0].clientY - touch.current.clientY;
+          if (Math.abs(dx) > Math.max(48, Math.abs(dy))) step(dx < 0 ? 1 : -1);
+          touch.current = null;
+        }}>
+          <img key={current.id} src={"/photos/" + current.id + ".webp"} alt={current.alt} />
+        </div>
+        <div className="photo-controls">
+          <button aria-label="Previous photo" onClick={() => step(-1)}><FiChevronLeft /></button>
+          <div aria-live="polite" aria-atomic="true">
+            {current.title}<span>{index + 1} / {visible.length}</span>
+          </div>
+          <button aria-label="Next photo" onClick={() => step(1)}><FiChevronRight /></button>
+        </div>
+      </>}
+    </dialog>
+  </div>;
+}

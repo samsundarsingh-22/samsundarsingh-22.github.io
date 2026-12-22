@@ -1,75 +1,65 @@
-import React from "react";
-import { FaLinkedin } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import { FiArrowRight, FiMail, FiMap, FiCode, FiArrowUpRight } from "react-icons/fi";
+import { HiOutlineLibrary } from "react-icons/hi";
+import { Contours, Heading, Profiles } from "./Shared";
+import Landscape from "./Landscape";
+import { resources } from "../academic";
+import { PaperList } from "./Publications";
+import { papers } from "../papers";
 
-function Home() {
-  return (
-    <div
-      className="flex items-center justify-center min-h-screen bg-cover bg-center p-6"
-      style={{
-  backgroundImage: `linear-gradient(to bottom right, rgba(239, 246, 255, 0.8), rgba(219, 234, 254, 0.8)), url(${process.env.PUBLIC_URL + "/bg-home.jpeg"})`
-}}
-    >
-      <div className="flex flex-col md:flex-row items-center space-y-6 md:space-y-0 md:space-x-10 text-center md:text-left">
-        {/* 👤 Profile Image */}
-        <img src={process.env.PUBLIC_URL + "/Sam_IISc.jpeg"} 
-          alt="Sam Sundar Singh"
-          className="w-40 h-40 md:w-48 md:h-48 rounded-full shadow-lg object-cover"
-        />
+const features = [
+  ["river", "Pennaiyar River Basin", "Valuing irrigation water", "How much does another cubic metre of water contribute to crop revenue?", "pennaiyar"],
+  ["canal", "Cauvery Delta", "Canal reliability and paddy", "What happens to early-season planting and farm earnings when irrigation is uncertain?", "cauvery"],
+  ["tank", "Vaigai tank systems", "Water, energy, food and ecosystems", <>How would managing <em>Prosopis juliflora</em> change water use, farm returns and rural energy supplies?</>, "vaigai"],
+];
 
-        {/* ✍️ Text Content */}
-        <div className="space-y-4">
-          <h1 className="text-4xl md:text-6xl font-bold text-blue-900">
-            Hi, I'm <span className="text-blue-600">Sam Sundar Singh</span> 👋
-          </h1>
-          <h2 className="text-xl md:text-2xl text-gray-800">
-            PhD Candidate, Department of Management Studies – IISc Bangalore
-          </h2>
-          <p className="text-md md:text-lg text-gray-600 max-w-xl">
-            I specialise in Irrigation Economics, Agricultural Water Valuation, the Water–Energy–Food Nexus,
-            and Geospatial Analytics for Public Policy.
-          </p>
-
-          {/* 🏷️ Identity tags */}
-          <div className="flex flex-wrap justify-center md:justify-start gap-2 max-w-xl">
-            {[
-              "Environmental & Resource Economics",
-              "Sustainability Education",
-              "Water & Climate Policy",
-              "Quantitative Methods",
-              "GIS & Data Analytics",
-            ].map((tag) => (
-              <span
-                key={tag}
-                className="text-sm font-medium text-blue-800 bg-blue-100 rounded-full px-3 py-1"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          {/* 🔗 Links */}
-          <div className="pt-2 flex items-center justify-center md:justify-start gap-5">
-            <a
-              href="https://www.linkedin.com/in/sam-sundar-singh-e/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block text-blue-700 hover:text-blue-900 text-3xl"
-              aria-label="LinkedIn"
-            >
-              <FaLinkedin />
-            </a>
-            <a
-              href={process.env.PUBLIC_URL + "/Sam_Sundar_Singh_CV.pdf"}
-              download
-              className="inline-flex items-center gap-2 text-blue-700 hover:text-blue-900 font-semibold border border-blue-700 hover:bg-blue-50 rounded-md px-4 py-2 text-base"
-            >
-              Download CV
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+export function Resources() {
+  return <div className="resources">
+    {[resources[1], resources[2], resources[0]].map(({title, url, text, organisation}) =>
+      <a key={url} href={url} target="_blank" rel="noreferrer">
+        {organisation ? <FiCode /> : <FiMap />}
+        <div><h3>{title}</h3><p>{organisation || text.split(". ")[0]+"."}</p></div>
+        <FiArrowUpRight />
+      </a>)}
+  </div>;
 }
 
-export default Home;
+export default function Home() {
+  return <>
+    <div className="hero">
+      <Contours />
+      <div className="wrap hero-layout">
+        <div className="biography">
+          <div className="kicker">Agricultural &amp; resource economics</div>
+          <h1>Sam Sundar Singh E</h1>
+          <p className="affiliation"><HiOutlineLibrary /> Indian Institute of Science, Bengaluru</p>
+          <p className="lead">I study how the price and reliability of irrigation water shape what farmers grow, what they earn and how they adapt to water shortages.</p>
+          <div className="actions">
+            <Link className="button" to="/research">Explore research <FiArrowRight /></Link>
+            <Link className="button light" to="/contact"><FiMail /> Get in touch</Link>
+          </div>
+          <Profiles compact />
+        </div>
+        <div className="portrait"><img src="/sam-sundar-singh-e.jpeg" alt="Sam Sundar Singh E at the Indian Institute of Science" fetchPriority="high" /></div>
+      </div>
+    </div>
+    <section className="wrap section">
+      <Heading to="/research" label="All research">Featured research</Heading>
+      <div className="features">{features.map(([scene, area, name, question, id]) =>
+        <Link key={id} className="feature" to={"/research#"+id}>
+          <Landscape scene={scene} />
+          <div className="feature-copy">
+            <span>{area}</span><h3>{name} <FiArrowRight /></h3><p>{question}</p>
+          </div>
+        </Link>)}</div>
+    </section>
+    <section className="band"><div className="wrap section">
+      <Heading to="/publications" label="All publications">Journal articles</Heading>
+      <PaperList items={papers.filter(item => item.status === "Published")} />
+    </div></section>
+    <section className="wrap section">
+      <Heading to="/research#resources" label="View details">Open research tools</Heading>
+      <Resources />
+    </section>
+  </>;
+}

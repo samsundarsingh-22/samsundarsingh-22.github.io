@@ -1,175 +1,59 @@
-import React from "react";
+import { FiArrowUpRight } from "react-icons/fi";
+import { Link } from "react-router-dom";
+import { projects, resources, earlier, computing, education } from "../academic";
+import { papers } from "../papers";
+import { Heading, Intro, More, Rows } from "./Shared";
+import Landscape from "./Landscape";
 
-const publications = [
-  {
-    status: "Published",
-    title:
-      "Economic Valuation of Irrigation Water Using Production Functions: A Case Study from the Pennaiyar River Basin, Tamil Nadu, India",
-    venue: "Agricultural Water Management (Elsevier), 2026",
-    detail: "DOI: 10.1016/j.agwat.2026.110521",
-    link: "https://doi.org/10.1016/j.agwat.2026.110521",
-  },
-  {
-    status: "Under Review",
-    title: "Governance Transitions in Irrigation Water Pricing: Global Valuation Approaches and Policy Implications for India",
-    venue: "Agricultural Water Management",
-    detail: "Manuscript No.: AGWAT-D-26-01724",
-  },
-  {
-    status: "Under Consideration",
-    title:
-      "A Hybrid Volumetric Tariff for Canal Irrigation: Integrating Cost Recovery, Collection Efficiency, and Affordability in the Sathanur Reservoir Command, India",
-    venue: "Water Resources Management",
-    detail: "Manuscript No.: WARM-D-26-02118",
-  },
-  {
-    status: "In Preparation",
-    title:
-      "Water–Energy–Food Nexus Trade-offs in Irrigated Agriculture: A Cobb–Douglas Fixed-Effects Instrumental Variable Framework",
-    venue: "Target journal: Environmental and Resource Economics",
-  },
-  {
-    status: "In Preparation",
-    title: "Water Mispricing under Environmental Scarcity: Evidence from Irrigated Agriculture in South India",
-    venue: "Target journal: Journal of Environmental Economics and Management",
-  },
-];
+function Study({ id, scene, title, children }) {
+  return <article className="study" id={id} tabIndex="-1">
+    <Landscape scene={scene} />
+    <div><h2>{title}</h2>{children}</div>
+  </article>;
+}
 
-const conferences = [
-  {
-    year: "2026",
-    title: "Irrigation Water Valuation: A Review of Global Approaches and Implications for India",
-    venue: "WCERE 2026 – 7th World Congress of Environmental and Resource Economists, Carcavelos–Cascais, Portugal",
-  },
-  {
-    year: "2026",
-    title: "Quantifying Water–Energy–Food Nexus Trade-offs in Agriculture: A Cobb-Douglas Dynamic Panel Approach",
-    venue: "Roorkee Water Conclave (RWC) 2026, IIT Roorkee (co-authored with Dr. Parthasarathy Ramachandran)",
-  },
-  {
-    year: "2024",
-    title: "Determining the Economic Value of Irrigation Water in the Pennaiyar River Basin, Tamil Nadu, India: The Cobb–Douglas Residual Value Method",
-    venue: "XI Conference of the Spanish-Portuguese Association of Natural and Environmental Resource Economists (AERNA), Nova School of Business and Economics, Portugal",
-  },
-  {
-    year: "2022",
-    title: "International Conference on Systems Analysis for Enabling Integrated Policy Making",
-    venue: "TIFAC & IIASA, Scope Convention Centre, New Delhi",
-  },
-  {
-    year: "2019",
-    title: "Farmers' Friendly Soil and Water Conservation Technologies for Mitigating Climate Change Impact",
-    venue: "28th National Conference of Soil Conservation Society of India, New Delhi",
-  },
-];
-
-const grants = [
-  {
-    year: "2024",
-    title: "GeoInnovate for a Sustainable Nation: Geoinnovation Challenge Program",
-    detail:
-      "Funded by the Department of Science & Technology, India. Selected in the Top 25 nationally for: Assessing the Social Value of Irrigation Water through Geospatial Analysis: A Multi-dimensional Approach.",
-  },
-  {
-    year: "2024",
-    title: "Travel Grant Awardee, XI AERNA Conference 2024",
-    detail: "Nova School of Business and Economics, Carcavelos, Portugal.",
-  },
-  {
-    year: "2019",
-    title: "Think Blue Contest – 1st Runner-up",
-    detail: "WET IC · L&T Construction, Chennai. Paper presentation on sustainable water management, World Water Day 2019.",
-  },
-];
-
-const Research = () => (
-  <div className="min-h-screen p-6 bg-white text-gray-800">
-    <div className="max-w-3xl mx-auto">
-      <h1 className="text-3xl font-bold text-blue-900 mb-4">Research</h1>
-      <p className="text-lg leading-relaxed text-gray-700">
-        My research examines irrigation water valuation, agricultural resource allocation, Water–Energy–Food
-        nexus interactions, and irrigation pricing. I apply production-function estimation, residual value
-        methods, fixed effects, instrumental variables, dynamic panel models, and geospatial analysis
-        (GIS, remote sensing) across river basins in India to support policy reform.
-      </p>
-
-      {/* Doctoral research */}
-      <div className="mt-10">
-        <h2 className="text-2xl font-bold text-blue-900 mb-3">Doctoral Research</h2>
-        <p className="text-gray-700 mb-3">
-          <em>
-            Economic Valuation of Irrigation Water and Water–Energy–Food Nexus Analysis Using Production
-            Function Approaches: Evidence from the Pennaiyar River Basin, India
-          </em>{" "}
-          — supervised by Prof. Parthasarathy Ramachandran, IISc Bengaluru.
-        </p>
-        <ul className="list-disc list-inside space-y-1 text-gray-700">
-          <li>Estimated irrigation water values across seven districts in the Pennaiyar River Basin using agricultural, hydrological, and economic data.</li>
-          <li>Applied Residual Value, Cobb–Douglas, and Translog production-function approaches to estimate crop-wise and district-wise water shadow prices.</li>
-          <li>Examined interactions among irrigation water, energy inputs, crop output, and agricultural productivity within a Water–Energy–Food nexus framework.</li>
-          <li>Used Fixed Effects–Instrumental Variable models and dynamic panel methods to address endogeneity in resource-productivity analysis.</li>
-          <li>Produced evidence relevant to volumetric pricing, affordability, cost recovery, water governance, and climate-sensitive agricultural policy.</li>
-        </ul>
+export default function Research() {
+  return <>
+    <Intro title="Research" tag="Water, agriculture and policy">
+      I combine crop budgets, field observations and satellite data to understand what water shortages mean for farmers and for the people who manage irrigation systems.
+    </Intro>
+    <div className="wrap section">
+      <div className="jump">
+        <a href="#pennaiyar">Pennaiyar</a><a href="#cauvery">Cauvery Delta</a><a href="#vaigai">Vaigai</a>
+        <a href="#resources">Atlases and software</a><a href="#projects">Other projects</a>
       </div>
-
-      {/* Publications */}
-      <div className="mt-10">
-        <h2 className="text-2xl font-bold text-blue-900 mb-3">Publications</h2>
-        <div className="space-y-4">
-          {publications.map((pub, i) => (
-            <div key={i} className="border-l-4 border-blue-600 pl-4">
-              <span className="inline-block text-xs font-semibold uppercase tracking-wide text-blue-700 bg-blue-50 rounded px-2 py-0.5 mb-1">
-                {pub.status}
-              </span>
-              <p className="font-semibold text-gray-900">
-                {pub.link ? (
-                  <a href={pub.link} target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-blue-700">
-                    {pub.title}
-                  </a>
-                ) : (
-                  pub.title
-                )}
-              </p>
-              <p className="text-gray-600">{pub.venue}</p>
-              {pub.detail && <p className="text-gray-500 text-sm">{pub.detail}</p>}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Conference presentations */}
-      <div className="mt-10">
-        <h2 className="text-2xl font-bold text-blue-900 mb-3">Conference Presentations</h2>
-        <div className="space-y-4">
-          {conferences.map((c, i) => (
-            <div key={i} className="flex gap-4">
-              <span className="text-blue-700 font-semibold w-14 flex-shrink-0">{c.year}</span>
-              <div>
-                <p className="font-semibold text-gray-900">{c.title}</p>
-                <p className="text-gray-600">{c.venue}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Grants & Awards */}
-      <div className="mt-10 mb-4">
-        <h2 className="text-2xl font-bold text-blue-900 mb-3">Research Programs, Grants &amp; Awards</h2>
-        <div className="space-y-4">
-          {grants.map((g, i) => (
-            <div key={i} className="flex gap-4">
-              <span className="text-blue-700 font-semibold w-14 flex-shrink-0">{g.year}</span>
-              <div>
-                <p className="font-semibold text-gray-900">{g.title}</p>
-                <p className="text-gray-600">{g.detail}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+      <Study id="pennaiyar" scene="river" title="Valuing water in the Pennaiyar River Basin">
+        <p>What is another cubic metre of irrigation water worth to a farmer? My doctoral research compares paddy, coconut and sugarcane across seven districts in Tamil Nadu. I estimated how crop revenue changes with water use and compared that with the revenue left after other production costs.</p>
+        <p>The estimates differ across crops, districts and years. Setting a charge also requires evidence on delivery costs, the volume farmers receive and what they can afford.</p>
+        <h3>Water, energy and food</h3>
+        <p>{projects[6].text}</p>
+        <a className="text-link" href={papers[0].url}>Read the journal article <FiArrowUpRight /></a>
+        <More title="Doctoral thesis"><p>{education[0].details[1].text}</p></More>
+      </Study>
+      <Study id="cauvery" scene="canal" title="Paddy farming in the Cauvery Delta">
+        <p>The first study tracks where farmers planted early in the season. The second compares the returns from growing one or two paddy crops on the same farms.</p>
+        <h3>{projects[1].title}</h3>
+        <p>I compared satellite observations on either side of the Grand Anicut Canal command boundary during the 2022 supply interruption. Compared with the 2017–2021 average, early-season paddy detection fell 7.8 percentage points more on the canal side than in the neighbouring irrigation area.</p>
+        <h3>{projects[0].title}</h3>
+        <p>I compared 49 plots on 16 farms that recorded both cropping patterns in 2020–21. On average, annual operating margins were ₹39,553 per hectare higher on plots with two recorded paddy crops than on plots with one.</p>
+        <p className="note">These are manuscript findings. The difference in margins is an observed comparison, not an estimate of the effect of adding a second crop.</p>
+        <Link to="/publications" className="text-link">See manuscript status <FiArrowUpRight /></Link>
+      </Study>
+      <Study id="vaigai" scene="tank" title="Water and ecosystems in the Vaigai tank systems">
+        <p>How would managing <em>Prosopis juliflora</em> affect irrigation and households that use the trees as fuel? A reduction in tree water use does not necessarily mean more water reaches farms.</p>
+        <p>I used QSWAT+ and SWAT+ to build a pilot model that connects the water balance of a tank system to crop production, energy use, farm returns and ecosystem conditions. I checked rainfall and gauge records and compared simulated flows with measurements from the same dates.</p>
+        <p className="note">Field validation is planned. The pilot does not yet establish water savings from tree removal.</p>
+      </Study>
+      <section className="part" id="resources" tabIndex="-1">
+        <Heading>Atlases and research software</Heading>
+        <Rows items={[resources[1],resources[2],resources[0]]} />
+      </section>
+      <section className="part" id="projects">
+        <Heading>Other research projects</Heading>
+        <Rows items={[...projects.slice(3,6), ...projects.slice(7)]} />
+        <More title="Computing and analytics projects"><Rows items={computing} /></More>
+        <More title="Earlier academic projects"><Rows items={earlier} /></More>
+      </section>
     </div>
-  </div>
-);
-
-export default Research;
+  </>;
+}

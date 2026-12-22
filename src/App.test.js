@@ -1,8 +1,45 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { fireEvent, render, screen } from "@testing-library/react";
+import App from "./App";
+import pages from "./pages.json";
 
-test('renders learn react link', () => {
+beforeAll(() => {
+  window.scrollTo = jest.fn();
+  window.HTMLElement.prototype.scrollIntoView = jest.fn();
+});
+
+test.each(Object.entries(pages))("%s has a working entry point and CV", (path, name) => {
+  window.history.replaceState({}, "", path === "/" ? path : path + "/");
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(screen.getByRole("link", { name, current: "page" })).toBeVisible();
+  expect(screen.getAllByText("Download CV")[0]).toHaveAttribute("href", "/Sam_Sundar_Singh_CV.pdf");
+});
+
+test("the gallery filters all twelve photos by activity", () => {
+  window.history.replaceState({}, "", "/gallery/");
+  render(<App />);
+  const photos = () => screen.getAllByRole("button", {name: /^View photo:/});
+  expect(photos()).toHaveLength(12);
+  for (const category of ["Teaching", "Conferences", "Talks & workshops"]) {
+    const button = screen.getByRole("button", {name: category});
+    fireEvent.click(button);
+    expect(button).toHaveAttribute("aria-pressed", "true");
+    expect(photos()).toHaveLength(4);
+  }
+  fireEvent.click(screen.getByRole("button", {name: "All photos"}));
+  expect(photos()).toHaveLength(12);
+});
+
+test("reviewed manuscripts are not listed as published", () => {
+  window.history.replaceState({}, "", "/publications/");
+  render(<App />);
+  const filter = name => fireEvent.click(screen.getByRole("button", {name}));
+  filter("Published");
+  expect(screen.queryByText(/Canal reliability and early-season/)).toBeNull();
+  expect(screen.getByText(/Economic valuation of irrigation water using/)).toBeVisible();
+  filter("Under review");
+  expect(screen.getByText(/Canal reliability and early-season/)).toBeVisible();
+  expect(screen.getByText(/Required reviews complete/)).toBeVisible();
+  filter("Submitted");
+  expect(screen.getByText(/Operating Margins on Plots/)).toBeVisible();
 });

@@ -1,30 +1,60 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
+import { FiArrowUp } from "react-icons/fi";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Research from "./components/Research";
+import Publications from "./components/Publications";
 import Teaching from "./components/Teaching";
+import Gallery from "./components/Gallery";
+import pages from "./pages.json";
 
-function App() {
-  return (
-    <Router>
-      <Navbar />
+const views = { Home, About, Contact, Research, Publications, Teaching, Gallery };
 
+function Page() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    const label = pages[pathname.replace(/\/$/, "") || "/"];
+    document.title = (label && label !== "Home" ? label + " | " : "") +
+      "Sam Sundar Singh E | Agricultural & Resource Economics";
+    const anchor = hash && document.getElementById(hash.slice(1));
+    if (anchor) {
+      anchor.scrollIntoView();
+      anchor.focus({ preventScroll: true });
+    } else {
+      window.scrollTo(0, 0);
+      document.querySelector("main").focus({ preventScroll: true });
+    }
+  }, [pathname, hash]);
+
+  return <>
+    <a className="skip" href="#main">Skip to content</a>
+    <Navbar />
+    <main id="main" tabIndex="-1">
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/research" element={<Research />} />
-        <Route path="/teaching" element={<Teaching />} />
-        <Route path="/contact" element={<Contact />} />
+        {Object.entries(pages).map(([path, name]) => {
+          const Component = views[name];
+          return <Route key={path} path={path} element={<Component />} />;
+        })}
+        <Route path="*" element={<div className="wrap section"><h1>Page not found</h1><Link to="/">Return home</Link></div>} />
       </Routes>
-
-      <footer className="bg-gray-100 text-center text-gray-600 py-4 mt-12 shadow-inner">
-        © {new Date().getFullYear()} Sam Sundar Singh. All rights reserved.
-      </footer>
-    </Router>
-  );
+    </main>
+    <footer>
+      <div className="wrap">
+        <span>© {new Date().getFullYear()} Sam Sundar Singh E</span>
+        <Link to="/contact">Contact</Link>
+        <a href="#top" onClick={event => {
+          event.preventDefault();
+          window.scrollTo(0, 0);
+          document.querySelector("header a").focus();
+        }}>Back to top <FiArrowUp /></a>
+      </div>
+    </footer>
+  </>;
 }
 
-export default App;
+export default function App() {
+  return <BrowserRouter future={{v7_startTransition: true, v7_relativeSplatPath: true}}><Page /></BrowserRouter>;
+}
