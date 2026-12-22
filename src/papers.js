@@ -72,17 +72,5 @@ export const papers = [
     "authors": "Singh, S. S., & Ramachandran, P.",
     "status": "Working papers",
     "note": "Completed manuscript; journal submission planned."
-  },
-  {
-    "title": "Water Mispricing under Environmental Scarcity: Evidence from Irrigated Agriculture in South India",
-    "authors": "Singh, S. S., & Ramachandran, P.",
-    "status": "Working papers",
-    "note": "Manuscript in preparation."
-  },
-  {
-    "title": "Assessing the Social Value of Irrigation Water through Geospatial Analysis",
-    "authors": "Singh, S. S., & Ramachandran, P.",
-    "status": "Working papers",
-    "note": "Research in progress towards manuscript preparation."
   }
 ];
