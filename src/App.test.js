@@ -22,6 +22,43 @@ test.each(["/", "/contact/", "/gallery/"])("%s includes both social accounts", p
   expect(screen.getByRole("link", {name: "Instagram"})).toHaveAttribute("href", "https://www.instagram.com/samsundarsingh_22/");
 });
 
+test("the homepage announces the PhD defence and lets visitors pause the marquee", () => {
+  window.history.replaceState({}, "", "/");
+  render(<App />);
+  const box = screen.getByRole("region", {name: "News and updates"});
+  const news = within(box);
+  expect(news.getByText("PhD defence")).toBeVisible();
+  expect(box.querySelector(".news-track")).toHaveTextContent("28 December 2026 at 11:00 a.m. IST");
+  expect(box.querySelector("time")).toHaveAttribute("datetime", "2026-12-28T11:00:00+05:30");
+  expect(box.querySelector("time")).toHaveTextContent("Monday, 28 December 2026 11:00 a.m. IST");
+  fireEvent.click(news.getByRole("button", {name: "Pause announcement"}));
+  expect(box.querySelector(".news-track")).toHaveStyle({animationPlayState: "paused"});
+  fireEvent.click(news.getByRole("button", {name: "Resume announcement"}));
+  expect(box.querySelector(".news-track").style.animationPlayState).toBe("");
+  const link = news.getByRole("link", {name: "Invitation & abstract"});
+  expect(link).toHaveAttribute("href", "/#phd-defence");
+  expect(news.getByText("Abstract")).not.toBeVisible();
+  fireEvent.click(link);
+  expect(news.getByText("Abstract")).toBeVisible();
+  expect(news.queryByRole("button", {name: "Pause announcement"})).toBeNull();
+});
+
+test("the defence invitation can be opened directly and closed", () => {
+  window.history.replaceState({}, "", "/#phd-defence");
+  render(<App />);
+  const notice = screen.getByRole("article", {name: "Open oral presentation"});
+  expect(notice).toHaveTextContent("Mr. Sam Sundar Singh E.");
+  expect(notice).toHaveTextContent("Prof. Parthasarathy Ramachandran");
+  expect(notice).toHaveTextContent("Meeting Room (Room No. 105)");
+  expect(notice).toHaveTextContent("Production Function Approaches in the Pennaiyar River Basin, India");
+  expect(notice).toHaveTextContent("2017–18 to 2021–22");
+  expect(notice).toHaveTextContent("local groundwater and irrigation infrastructure conditions.");
+  expect(notice).toHaveTextContent("All are welcome");
+  fireEvent.click(screen.getByRole("link", {name: "Close invitation"}));
+  expect(notice).not.toBeVisible();
+  expect(window.location.hash).toBe("");
+});
+
 test("the gallery links to text-only certificates with no scans or verification links", () => {
   window.history.replaceState({}, "", "/gallery/");
   render(<App />);

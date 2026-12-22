@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FiArrowRight, FiMail, FiMap, FiCode, FiArrowUpRight } from "react-icons/fi";
 import { HiOutlineLibrary } from "react-icons/hi";
 import { Contours, Heading, Profiles } from "./Shared";
+import DefenceNews from "./DefenceNews";
 import Landscape from "./Landscape";
 import { resources } from "../academic";
 import { PaperList } from "./Publications";
@@ -28,6 +29,7 @@ export default function Home() {
   return <>
     <div className="hero">
       <Contours />
+      <DefenceNews />
       <div className="wrap hero-layout">
         <div className="biography">
           <div className="kicker">Agricultural &amp; resource economics</div>

@@ -9,6 +9,7 @@ import Research from "./components/Research";
 import Publications from "./components/Publications";
 import Teaching from "./components/Teaching";
 import Gallery from "./components/Gallery";
+import VisitorCounts from "./components/VisitorCounts";
 import pages from "./pages.json";
 
 const views = { Home, About, Contact, Research, Publications, Teaching, Gallery };
@@ -44,6 +45,7 @@ function Page() {
     <footer>
       <div className="wrap">
         <span>© {new Date().getFullYear()} Sam Sundar Singh E</span>
+        <VisitorCounts />
         <Link to="/contact">Contact</Link>
         <a href="#top" onClick={event => {
           event.preventDefault();
