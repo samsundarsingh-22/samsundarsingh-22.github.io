@@ -57,7 +57,8 @@ test("the homepage expires on an open tab at 11 am IST but the archive remains",
   expect(screen.getByText("News and updates")).toBeVisible();
   act(() => jest.advanceTimersByTime(1000));
   expect(screen.queryByText("News and updates")).toBeNull();
-  fireEvent.click(screen.getByRole("link", {name: "Events & News"}));
+  fireEvent.click(screen.getByRole("link", {name: "News & Events"}));
+  expect(screen.getByRole("heading", {level: 1, name: "News & Events"})).toBeVisible();
   expect(screen.getByText("Open oral presentation")).toBeVisible();
   expect(screen.getByText("Abstract")).toBeVisible();
 });

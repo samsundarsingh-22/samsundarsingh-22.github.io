@@ -84,7 +84,7 @@ export function NewsBox() {
         <div className="news-event"><strong>{first.title}</strong><Schedule item={first} /></div>
         <Link className="text-link" to={eventUrl(first)}>{first.linkLabel || "View details"}</Link>
       </>}
-      {active.length > 1 && <Link className="text-link" to="/events/">View all events and news</Link>}
+      {active.length > 1 && <Link className="text-link" to="/events/">View all news and events</Link>}
     </div>
     <Marquee items={active} />
   </section>;
@@ -115,7 +115,7 @@ export function Events() {
   return <>
     <div className="intro">
       <Contours />
-      <div className="wrap"><div className="kicker">Academic announcements</div><h1>Events &amp; News</h1></div>
+      <div className="wrap"><div className="kicker">Academic announcements</div><h1>News &amp; Events</h1></div>
     </div>
     <div className="wrap events-archive">
       {archive.map(item => <Entry key={item.id} item={item} />)}

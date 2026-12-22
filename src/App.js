@@ -13,7 +13,7 @@ import { Events } from "./components/Events";
 import VisitorCounts from "./components/VisitorCounts";
 import pages from "./pages.json";
 
-const views = { Home, About, Contact, Research, Publications, Teaching, Gallery, "Events & News": Events };
+const views = { Home, About, Contact, Research, Publications, Teaching, Gallery, "News & Events": Events };
 
 function Page() {
   const { pathname, hash } = useLocation();
