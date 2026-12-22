@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import App from "./App";
 import pages from "./pages.json";
 
@@ -22,11 +22,27 @@ test.each(["/", "/contact/", "/gallery/"])("%s includes both social accounts", p
   expect(screen.getByRole("link", {name: "Instagram"})).toHaveAttribute("href", "https://www.instagram.com/samsundarsingh_22/");
 });
 
-test("the gallery filters academic photos and the Meteor 350 by activity", () => {
+test("the gallery links to text-only certificates with no scans or verification links", () => {
+  window.history.replaceState({}, "", "/gallery/");
+  render(<App />);
+  fireEvent.click(screen.getByRole("link", {name: "View certificates and diplomas"}));
+  const section = screen.getByRole("region", {name: "Certificates and diplomas"});
+  expect(section).toHaveFocus();
+  const credentials = within(section);
+  expect(credentials.getByText(/Forecasting Using Machine Learning Tools/)).toBeVisible();
+  expect(credentials.getByText("Master Diploma in Building Design")).toBeVisible();
+  fireEvent.click(credentials.getByText(/Course completion certificates/));
+  expect(credentials.getByText(/Statistics for AI/)).toBeVisible();
+  expect(credentials.getAllByText(/hours$/)).toHaveLength(9);
+  expect(section.querySelector("a, img, embed, object, iframe")).toBeNull();
+  expect(section).not.toHaveTextContent(/https?:|UC-[0-9a-f]+|@|student id|registration number/i);
+});
+
+test("the gallery filters academic photos, Pongal and the Meteor 350 by activity", () => {
   window.history.replaceState({}, "", "/gallery/");
   render(<App />);
   const photos = () => screen.getAllByRole("button", {name: /^View photo:/});
-  expect(photos()).toHaveLength(17);
+  expect(photos()).toHaveLength(19);
   for (const [category, count] of [["Teaching", 4], ["Conferences", 5], ["Talks & workshops", 5], ["Awards & press", 2]]) {
     const button = screen.getByRole("button", {name: category});
     fireEvent.click(button);
@@ -35,12 +51,13 @@ test("the gallery filters academic photos and the Meteor 350 by activity", () =>
   }
   expect(screen.getByRole("button", {name: /DST GeoInnovate/})).toBeVisible();
   expect(screen.getByRole("button", {name: /Akshaya College/})).toBeVisible();
-  fireEvent.click(screen.getByRole("button", {name: "On the road"}));
-  expect(photos()).toHaveLength(1);
-  expect(screen.getByRole("status")).toHaveTextContent("1 photo");
+  fireEvent.click(screen.getByRole("button", {name: "Life & travel"}));
+  expect(photos()).toHaveLength(3);
+  expect(screen.getByRole("status")).toHaveTextContent("3 photos");
+  expect(screen.getAllByRole("button", {name: /Pongal/})).toHaveLength(2);
   expect(screen.getByAltText(/blue Royal Enfield Meteor 350/)).toHaveAttribute("src", "/photos/thumb-meteor-350.webp");
   fireEvent.click(screen.getByRole("button", {name: "All photos"}));
-  expect(photos()).toHaveLength(17);
+  expect(photos()).toHaveLength(19);
   expect(screen.getByRole("button", {name: /National Water Policy at IISc/})).toBeVisible();
   expect(screen.getByRole("button", {name: /AERNA 2024/})).toBeVisible();
 });

@@ -140,16 +140,16 @@ export const awards = [
   {
     "title": "Certificate of acknowledgement, Bharatiya Antariksh Hackathon",
     "dates": "2025",
-    "text": "ISRO / H2S hackathon project on AI/ML air-quality forecasting and visualisation.",
+    "text": "ISRO and Hack2skill acknowledged my submission of an idea for forecasting and visualising air quality with machine learning.",
     "logos": [
       "isro.png"
     ]
   },
   {
-    "title": "Second prize, Think Blue Contest",
+    "title": "First runner-up, Think Blue paper presentation",
     "dates": "2019",
     "organisation": "Water and Effluent Treatment IC, Larsen & Toubro Construction, Chennai",
-    "text": "Paper presentation on sustainable water management.",
+    "text": "Presented a paper on sustainable water management for World Water Day.",
     "logos": [
       "lt.png"
     ]
@@ -304,20 +304,20 @@ export const training = [
     "title": "Civil / Arch CAD Diploma",
     "dates": "2013",
     "organisation": "CSC Computer Software College, Chennai",
-    "text": "Training in architectural drafting, 2D/3D modelling and construction drawings."
+    "text": "AutoCAD drafting, isometric drawings, dimensioning and plotting."
   }
 ];
 
 export const coursework = [
-  "Data Science and Machine Learning Fundamentals.",
-  "100 Days of Code - Complete Python Pro Bootcamp.",
-  "R Programming - R Language for Absolute Beginners.",
-  "Statistics for AI, Data Science and Business Analysis.",
-  "Operational Research: Optimization and Decision Making.",
-  "The Ultimate React Course 2025: React, Next.js, Redux & More.",
-  "Flutter & Dart - The Complete Guide (2025 Edition).",
-  "The Complete Python Bootcamp - From Zero to Hero in Python.",
-  "GitHub Copilot - Beginner to Pro: AI for Coding & Development."
+  { title: "Data Science and Machine Learning Fundamentals [2025]", hours: 57.5 },
+  { title: "Statistics for AI Data Science and Business Analysis - 2025", hours: 26.5 },
+  { title: "Operational Research: Optimization and Decision Making", hours: 6.5 },
+  { title: "100 Days of Code: The Complete Python Pro Bootcamp", hours: 56.5 },
+  { title: "The Complete Python Bootcamp From Zero to Hero in Python", hours: 22.5 },
+  { title: "R Programming - R Language for Absolute Beginners", hours: 10.5 },
+  { title: "The Ultimate React Course 2025: React, Next.js, Redux & More", hours: 84 },
+  { title: "Flutter & Dart - The Complete Guide [2025 Edition]", hours: 30 },
+  { title: "GitHub Copilot Beginner to Pro - AI for Coding & Development", hours: 7 }
 ];
 
 export const appointments = [
@@ -490,13 +490,15 @@ export const talks = [
   }
 ];
 
+export const forecastingWorkshop = {
+  title: "Forecasting Using Machine Learning Tools",
+  dates: "2025",
+  organisation: "NPTEL+, IIT Madras",
+  text: "Participated in an online workshop led by Dr Natarajan Gautam of Syracuse University."
+};
+
 export const workshops = [
-  {
-    "title": "Forecasting Using Machine Learning Tools",
-    "dates": "2025",
-    "organisation": "NPTEL+ online workshop",
-    "text": "Workshop led by Dr Natarajan Gautam, Syracuse University, in the NPTEL+ series."
-  },
+  forecastingWorkshop,
   {
     "title": "Tamil Nadu Economic Policy Dialogue",
     "dates": "7–8 Sep 2018",
@@ -568,7 +570,7 @@ export const participation = [
   {
     "title": "International Conference on Systems Analysis for Enabling Integrated Policy Making",
     "dates": "10–12 Aug 2022",
-    "organisation": "IIT Delhi, New Delhi, India; organised by TIFAC and the International Institute for Applied Systems Analysis",
+    "organisation": "Scope Convention Centre, New Delhi, India; organised by TIFAC and the International Institute for Applied Systems Analysis",
     "text": "Participated in discussions on systems analysis, sustainability and integrated policymaking."
   },
   {

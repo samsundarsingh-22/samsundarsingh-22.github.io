@@ -35,13 +35,18 @@ const photos = [
     alt: "Group portrait with faculty members outside the business lab at East Point in Bengaluru.",
   },
   {
-    id: "meteor-350", category: "On the road", title: "My Royal Enfield Meteor 350",
+    id: "meteor-350", category: "Life & travel", title: "My Royal Enfield Meteor 350",
     alt: "My blue Royal Enfield Meteor 350 parked beside a garden with wooded hills in the background.",
     position: "50% 93%",
   },
   {
     id: "panel", category: "Talks & workshops", title: "Speaking on a panel",
     alt: "Sam holding a microphone and gesturing from the panel table.", position: "50% 41%",
+  },
+  {
+    id: "pongal-festival", category: "Life & travel", title: "Pongal at IISc",
+    alt: "Sam and a guest exchanging a bouquet on stage at the IISc Thamizh Peravai Pongal festival.",
+    position: "50% 76%",
   },
   {
     id: "akshaya-press", category: "Awards & press", title: "Akshaya College workshop in the press",
@@ -59,6 +64,10 @@ const photos = [
   {
     id: "database", category: "Teaching", title: "Teaching relational databases",
     alt: "Sam in front of a chalkboard with an example of a foreign key in SQL.",
+  },
+  {
+    id: "pongal-preparations", category: "Life & travel", title: "Getting ready for Pongal",
+    alt: "Sam carrying firewood across the sports ground as cricketers play in the background.",
   },
   {
     id: "aerna-2024", category: "Conferences", title: "AERNA 2024 in Carcavelos, Portugal",
@@ -91,7 +100,8 @@ export default function Gallery() {
 
   return <div className="gallery">
     <Intro tag="On campus and beyond" title="Gallery">
-      Photos from my classes, workshops and travels, alongside conference highlights, awards and press coverage.
+      Photos from my classes, workshops, conferences and life on campus.{" "}
+      <Link className="text-link" to="/about/#certificates">View certificates and diplomas</Link>
     </Intro>
     <div className="wrap gallery-body">
       <div className="filters" role="group" aria-label="Filter photos">
