@@ -25,6 +25,11 @@ const photos = [
     alt: "Group portrait with faculty members outside the business lab at East Point in Bengaluru.",
   },
   {
+    id: "meteor-350", category: "On the road", title: "My Royal Enfield Meteor 350",
+    alt: "My blue Royal Enfield Meteor 350 parked beside a garden with wooded hills in the background.",
+    position: "50% 93%",
+  },
+  {
     id: "panel", category: "Talks & workshops", title: "Speaking on a panel",
     alt: "Sam holding a microphone and gesturing from the panel table.", position: "50% 41%",
   },
@@ -65,14 +70,14 @@ export default function Gallery() {
   const step = delta => setIndex(i => (i + delta + visible.length) % visible.length);
 
   return <div className="gallery">
-    <Intro tag="Academic life" title="Gallery">
-      Photos from my classes, workshops and research presentations in India and Portugal.
+    <Intro tag="On campus and beyond" title="Gallery">
+      Photos from my classes, workshops and conferences, plus a few moments on the road.
     </Intro>
     <div className="wrap gallery-body">
       <div className="filters" role="group" aria-label="Filter photos">
         {categories.map(category => <button key={category} aria-pressed={filter === category}
           onClick={() => setFilter(category)}>{category}</button>)}
-        <span role="status">{visible.length} photos</span>
+        <span role="status">{visible.length} {visible.length === 1 ? "photo" : "photos"}</span>
       </div>
       <ul className="photo-grid">
         {visible.map(({id, title, alt, position}, i) => <li key={id}>
@@ -109,11 +114,11 @@ export default function Gallery() {
           <img key={current.id} src={"/photos/" + current.id + ".webp"} alt={current.alt} />
         </div>
         <div className="photo-controls">
-          <button aria-label="Previous photo" onClick={() => step(-1)}><FiChevronLeft /></button>
+          {visible.length > 1 && <button aria-label="Previous photo" onClick={() => step(-1)}><FiChevronLeft /></button>}
           <div aria-live="polite" aria-atomic="true">
-            {current.title}<span>{index + 1} / {visible.length}</span>
+            {current.title}{visible.length > 1 && <span>{index + 1} / {visible.length}</span>}
           </div>
-          <button aria-label="Next photo" onClick={() => step(1)}><FiChevronRight /></button>
+          {visible.length > 1 && <button aria-label="Next photo" onClick={() => step(1)}><FiChevronRight /></button>}
         </div>
       </>}
     </dialog>

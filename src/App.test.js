@@ -22,19 +22,23 @@ test.each(["/", "/contact/", "/gallery/"])("%s includes both social accounts", p
   expect(screen.getByRole("link", {name: "Instagram"})).toHaveAttribute("href", "https://www.instagram.com/samsundarsingh_22/");
 });
 
-test("the gallery filters all twelve photos by activity", () => {
+test("the gallery filters academic photos and the Meteor 350 by activity", () => {
   window.history.replaceState({}, "", "/gallery/");
   render(<App />);
   const photos = () => screen.getAllByRole("button", {name: /^View photo:/});
-  expect(photos()).toHaveLength(12);
+  expect(photos()).toHaveLength(13);
   for (const category of ["Teaching", "Conferences", "Talks & workshops"]) {
     const button = screen.getByRole("button", {name: category});
     fireEvent.click(button);
     expect(button).toHaveAttribute("aria-pressed", "true");
     expect(photos()).toHaveLength(4);
   }
+  fireEvent.click(screen.getByRole("button", {name: "On the road"}));
+  expect(photos()).toHaveLength(1);
+  expect(screen.getByRole("status")).toHaveTextContent("1 photo");
+  expect(screen.getByAltText(/blue Royal Enfield Meteor 350/)).toHaveAttribute("src", "/photos/thumb-meteor-350.webp");
   fireEvent.click(screen.getByRole("button", {name: "All photos"}));
-  expect(photos()).toHaveLength(12);
+  expect(photos()).toHaveLength(13);
 });
 
 test("reviewed manuscripts are not listed as published", () => {
