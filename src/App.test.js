@@ -15,6 +15,13 @@ test.each(Object.entries(pages))("%s has a working entry point and CV", (path, n
   expect(screen.getAllByText("Download CV")[0]).toHaveAttribute("href", "/Sam_Sundar_Singh_CV.pdf");
 });
 
+test.each(["/", "/contact/", "/gallery/"])("%s includes both social accounts", path => {
+  window.history.replaceState({}, "", path);
+  render(<App />);
+  expect(screen.getByRole("link", {name: "YouTube"})).toHaveAttribute("href", "https://www.youtube.com/@SSSVlogsSam");
+  expect(screen.getByRole("link", {name: "Instagram"})).toHaveAttribute("href", "https://www.instagram.com/samsundarsingh_22/");
+});
+
 test("the gallery filters all twelve photos by activity", () => {
   window.history.replaceState({}, "", "/gallery/");
   render(<App />);

@@ -1,5 +1,5 @@
 import { FiMail, FiMapPin } from "react-icons/fi";
-import { Download, Intro, Profiles } from "./Shared";
+import { Download, Intro, Profiles, SocialLinks } from "./Shared";
 
 export default function Contact() {
   return <>
@@ -15,5 +15,6 @@ export default function Contact() {
       </section>
       <section><h2>Academic profiles</h2><Profiles /></section>
     </div>
+    <SocialLinks />
   </>;
 }
