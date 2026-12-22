@@ -66,7 +66,7 @@ nav > a.active:after { content: ""; height: 2.5px; position: absolute; bottom: 1
 .affiliation svg { color: var(--blue); font-size: 23px; }
 .lead { font-size: clamp(17px,1.37vw,20px); max-width: 555px; margin: 20px 0 26px; line-height: 1.65; color: #374e69; }
 .actions { gap: 14px; }
-.profiles.compact { margin-top: 25px; display: flex; gap: 21px; }
+.profiles.compact { margin-top: 25px; display: flex; gap: clamp(8px, 4vw - 4px, 21px); flex-wrap: wrap; }
 .compact a { display: grid; place-items: center; width: 27px; height: 30px; font-size: 22px; color: #304968; }
 .compact a:hover { color: var(--blue); }
 
@@ -148,6 +148,15 @@ summary:hover { color: var(--blue); }
 .contact .profiles a { display: flex; align-items: center; gap: 15px; border-bottom: 1px solid var(--line); padding: 16px 0; font-weight: 550; }
 .contact .profiles svg { font-size: 22px; }
 .contact .profiles svg + svg { margin-left: auto; font-size: 18px; }
+.social-links { display: flex; align-items: center; gap: 38px; padding-block: 36px 46px; border-top: 1px solid var(--line); }
+.social-links > a { flex: 0 0 168px; }
+.social-links img { display: block; width: 100%; height: auto; }
+.social-links p { margin: 10px 0 16px; }
+.social-actions { display: flex; gap: 8px 26px; flex-wrap: wrap; }
+.social-actions a { gap: 7px; min-height: 38px; }
+.social-actions a svg:first-child { font-size: 22px; }
+.social-actions a:first-child svg:first-child { color: #d71920; }
+.social-actions a:last-child svg:first-child { color: #bb2766; }
 footer { border-top: 1px solid var(--line); background: var(--soft); }
 footer .wrap { gap: 25px; padding-block: 29px; font-size: 14px; color: var(--muted); }
 footer span { margin-right: auto; }
@@ -226,6 +235,9 @@ footer a { font-size: 14px; }
   .study { padding: 30px 0; }
   .teaching-note > div + div { padding-left: 20px; }
   .contact { gap: 44px; }
+  .social-links { flex-direction: column; text-align: center; gap: 18px; padding-block: 30px; }
+  .social-links > a { flex-basis: auto; width: 154px; }
+  .social-actions { justify-content: center; gap: 6px 18px; }
   .filters button { font-size: 13px; padding: 9px 13px; }
   footer .wrap { flex-wrap: wrap; gap: 12px 24px; }
   footer span { width: 100%; }

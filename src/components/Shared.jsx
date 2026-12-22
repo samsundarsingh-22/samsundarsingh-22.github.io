@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiArrowUpRight, FiDownload, FiGithub } from "react-icons/fi";
-import { SiGooglescholar, SiOrcid, SiScopus, SiLinkedin } from "react-icons/si";
+import { SiGooglescholar, SiOrcid, SiScopus, SiLinkedin, SiYoutube, SiInstagram } from "react-icons/si";
 
 export function Download({ onClick }) {
   return <a className="button download" href="/Sam_Sundar_Singh_CV.pdf" download onClick={onClick}>
@@ -16,9 +16,35 @@ const profiles = [
   ["GitHub", "https://github.com/samsundarsingh-22", FiGithub],
 ];
 
+const youtube = "https://www.youtube.com/@SSSVlogsSam";
+const instagram = "https://www.instagram.com/samsundarsingh_22/";
+const socialProfiles = [
+  ["YouTube", youtube, SiYoutube],
+  ["Instagram", instagram, SiInstagram],
+];
+
+export function SocialLinks() {
+  return <section className="wrap social-links">
+    <a href={youtube} target="_blank" rel="noreferrer" aria-label="Open SSS Vlogs on YouTube">
+      <img src="/sss-vlogs.webp" width="560" height="512" loading="lazy" alt="SSS Vlogs தமிழ்" />
+    </a>
+    <div>
+      <h2>SSS Vlogs</h2>
+      <p>I share videos in Tamil about travel, food, everyday life and academia.</p>
+      <div className="social-actions">
+        {socialProfiles.map(([name, href, Icon]) =>
+          <a className="text-link" key={name} href={href} target="_blank" rel="noreferrer">
+            <Icon aria-hidden="true" />{name}<FiArrowUpRight aria-hidden="true" />
+          </a>)}
+      </div>
+    </div>
+  </section>;
+}
+
 export function Profiles({ compact = false }) {
+  const links = compact ? [...profiles, ...socialProfiles] : profiles;
   return <div className={compact ? "profiles compact" : "profiles"}>
-    {profiles.map(([name, href, Icon]) => <a key={name} aria-label={name} title={name}
+    {links.map(([name, href, Icon]) => <a key={name} aria-label={name} title={name}
       href={href} target="_blank" rel="noreferrer"><Icon aria-hidden="true" />
       {!compact && <>{name} <FiArrowUpRight /></>}
     </a>)}

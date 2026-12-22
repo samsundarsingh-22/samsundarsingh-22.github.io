@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight, FiMaximize2, FiX } from "react-icons/fi";
-import { Intro } from "./Shared";
+import { Intro, SocialLinks } from "./Shared";
 import "./Gallery.css";
 
 const photos = [
@@ -87,6 +87,7 @@ export default function Gallery() {
         </li>)}
       </ul>
     </div>
+    <SocialLinks />
     <dialog className="photo-viewer" ref={viewer} aria-label="Photo viewer"
       onClose={() => setIndex(null)} onKeyDown={event => {
         if (event.key === "ArrowRight") step(1);
