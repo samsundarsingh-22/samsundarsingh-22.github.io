@@ -524,6 +524,8 @@ export const workshops = [
   }
 ];
 
+export const wcereLogo = "wcere.png";
+
 export const conferences = [
   {
     "title": "7th World Congress of Environmental and Resource Economists",
@@ -531,6 +533,7 @@ export const conferences = [
     "organisation": "Nova School of Business and Economics, Carcavelos, Portugal",
     "text": "Oral presentation: Irrigation Water Valuation: A Review of Global Approaches and Implications for India. Co-authored with Parthasarathy Ramachandran.",
     "logos": [
+      wcereLogo,
       "nova.png"
     ]
   },

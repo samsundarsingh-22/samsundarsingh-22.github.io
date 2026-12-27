@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiChevronLeft, FiChevronRight, FiMaximize2, FiX } from "react-icons/fi";
+import { wcereLogo } from "../academic";
 import { Intro, SocialLinks } from "./Shared";
 import "./Gallery.css";
 
@@ -23,7 +24,7 @@ const photos = [
     awards: true,
   },
   {
-    id: "wcere-group", category: "Conferences", title: "With fellow WCERE delegates",
+    id: "wcere-group", category: "Conferences", title: "With fellow WCERE delegates", logo: wcereLogo,
     alt: "Six delegates at the World Congress of Environmental and Resource Economists in Carcavelos, Portugal.",
   },
   {
@@ -58,7 +59,7 @@ const photos = [
     alt: "Students following a coding demonstration on a large screen in the computer lab.",
   },
   {
-    id: "wcere", category: "Conferences", title: "WCERE 2026 in Carcavelos, Portugal",
+    id: "wcere", category: "Conferences", title: "WCERE 2026 in Carcavelos, Portugal", logo: wcereLogo,
     alt: "Sam beside the banner for the World Congress of Environmental and Resource Economists.", position: "50% 70%",
   },
   {
@@ -97,11 +98,19 @@ const photos = [
     alt: "Sam speaking into a microphone among students in a tiered lecture hall.", position: "50% 80%",
   },
   {
-    id: "wcere-badge", category: "Conferences", title: "At the World Congress",
+    id: "wcere-badge", category: "Conferences", title: "At the World Congress", logo: wcereLogo,
     alt: "A close-up of Sam wearing his WCERE 2026 conference badge.", position: "50% 0%",
   },
 ];
 const categories = ["All photos", ...new Set(photos.map(photo => photo.category))];
+
+function PhotoCaption({ title, logo }) {
+  if (!logo) return title;
+  return <span className="conference-caption">
+    <img src={"/marks/" + logo} width="1840" height="909" alt="" loading="lazy" />
+    {title}
+  </span>;
+}
 
 export default function Gallery() {
   const [filter, setFilter] = useState(categories[0]);
@@ -124,14 +133,14 @@ export default function Gallery() {
         <span role="status">{visible.length} {visible.length === 1 ? "photo" : "photos"}</span>
       </div>
       <ul className="photo-grid">
-        {visible.map(({id, title, alt, position}, i) => <li key={id}>
+        {visible.map(({id, title, alt, position, logo}, i) => <li key={id}>
           <button aria-haspopup="dialog" aria-label={"View photo: " + title}
             onClick={() => { setIndex(i); viewer.current.showModal(); }}>
             <span className="photo-frame">
               <img src={"/photos/thumb-" + id + ".webp"} alt={alt}
                 style={{objectPosition: position}} loading={i < 3 ? "eager" : "lazy"} />
             </span>
-            <span className="photo-title">{title} <FiMaximize2 aria-hidden="true" /></span>
+            <span className="photo-title"><PhotoCaption title={title} logo={logo} /> <FiMaximize2 aria-hidden="true" /></span>
           </button>
         </li>)}
       </ul>
@@ -161,12 +170,12 @@ export default function Gallery() {
         <div className="photo-controls">
           {visible.length > 1 && <button aria-label="Previous photo" onClick={() => step(-1)}><FiChevronLeft /></button>}
           <div aria-live="polite" aria-atomic="true">
-            {current.title}
+            <PhotoCaption title={current.title} logo={current.logo} />
             {current.awards && <Link to="/about/#awards">Awards and research support</Link>}
             {(current.clipping || current.poster) && <a href={"/photos/" + current.id + ".webp"} target="_blank" rel="noreferrer">
               {current.poster ? "View full-size poster" : "Read the full clipping (Kannada)"}
             </a>}
-            {visible.length > 1 && <span>{index + 1} / {visible.length}</span>}
+            {visible.length > 1 && <span className="photo-count">{index + 1} / {visible.length}</span>}
           </div>
           {visible.length > 1 && <button aria-label="Next photo" onClick={() => step(1)}><FiChevronRight /></button>}
         </div>

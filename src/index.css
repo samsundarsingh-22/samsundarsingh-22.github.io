@@ -104,6 +104,8 @@ nav > a.active:after { content: ""; height: 2.5px; position: absolute; bottom: 1
 .logos .dst { max-width: 100%; }
 .logos .iit_roorkee { width: 50px; height: 50px; object-fit: cover; object-position: 12% center; }
 .logos .nova { height: 78px; max-height: none; margin-block: -8px; }
+.logos:has(.wcere) { width: clamp(160px, 17vw, 204px); }
+.logos .wcere { width: 100%; max-width: 100%; max-height: none; aspect-ratio: 1840 / 909; }
 .date, .paper-meta { color: var(--blue); font-weight: 600; font-size: 15px; }
 .record h3 a, .papers h3 a { color: var(--navy); }
 .record h3 svg, .papers h3 svg { color: var(--blue); }
@@ -238,6 +240,11 @@ footer a { font-size: 14px; }
   .logos img { max-width: 68px; max-height: 38px; }
   .logos:has(.dst) { width: 112px; }
   .logos .nova { max-height: 52px; }
+  .logos:has(.wcere) {
+    grid-area: 3 / 1 / 4 / -1; width: 100%; justify-content: flex-start;
+    align-items: center; gap: 18px; margin-top: 6px;
+  }
+  .logos .wcere { width: min(62%, 190px); }
   .logos .sjcc { width: 43px; height: 67px; margin-bottom: -29px; }
   .record-copy { grid-area: 2 / 1 / 3 / -1; }
   .date { font-size: 14px; grid-column: 1; }

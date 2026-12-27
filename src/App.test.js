@@ -180,6 +180,33 @@ test("the homepage research tools link opens both full maps and their interactiv
   }
 });
 
+test("the WCERE logo accompanies Nova only for the World Congress", () => {
+  window.history.replaceState({}, "", "/publications/#conferences");
+  render(<App />);
+  const entry = screen.getByRole("heading", {name: /7th World Congress/}).closest("li");
+  expect(entry.querySelector('img[src="/marks/wcere.png"]')).toBeVisible();
+  expect(entry.querySelector('img[src="/marks/nova.png"]')).toBeVisible();
+  expect(document.querySelectorAll('img[src="/marks/wcere.png"]')).toHaveLength(1);
+});
+
+test("WCERE branding follows the three congress photos in the gallery and viewer", () => {
+  window.history.replaceState({}, "", "/gallery/");
+  render(<App />);
+  const mark = 'img[src="/marks/wcere.png"]';
+  expect(document.querySelectorAll(mark)).toHaveLength(3);
+  fireEvent.click(screen.getByRole("button", {name: "Conferences"}));
+  const photos = screen.getAllByRole("button", {name: /^View photo:/});
+  const viewer = document.querySelector("dialog");
+  viewer.showModal = () => viewer.setAttribute("open", "");
+  for (const [i, photo] of photos.entries()) {
+    if (i === 0) fireEvent.click(photo);
+    else fireEvent.click(within(viewer).getByRole("button", {name: "Next photo"}));
+    const wcere = Boolean(photo.querySelector('img[src^="/photos/thumb-wcere"]'));
+    expect(Boolean(photo.querySelector(mark))).toBe(wcere);
+    expect(Boolean(viewer.querySelector(mark))).toBe(wcere);
+  }
+});
+
 test("reviewed manuscripts are not listed as published", () => {
   window.history.replaceState({}, "", "/publications/");
   render(<App />);
