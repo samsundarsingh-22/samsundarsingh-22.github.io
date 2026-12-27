@@ -142,6 +142,44 @@ test("the gallery filters academic photos, Pongal and the Meteor 350 by activity
   expect(screen.getByRole("button", {name: /AERNA 2024/})).toBeVisible();
 });
 
+test("featured research opens the Pennaiyar chart and lets readers compare districts", () => {
+  window.history.replaceState({}, "", "/#research");
+  render(<App />);
+  const featured = screen.getByRole("region", {name: "Featured research"});
+  expect(featured).toHaveFocus();
+  fireEvent.click(within(featured).getByRole("link", {name: /Valuing irrigation water/}));
+  expect(screen.getByRole("article", {name: /Valuing water in the Pennaiyar/})).toHaveFocus();
+  const chart = within(screen.getByRole("figure", {name: /Annual rainfall/}));
+  const district = chart.getByRole("combobox", {name: "Rainfall by district"});
+  expect(district).toHaveValue("Basin average");
+  expect(chart.getAllByRole("option")).toHaveLength(8);
+  expect(chart.getByText("821 mm")).toBeVisible();
+  fireEvent.change(district, {target: {value: "Dharmapuri"}});
+  const row = chart.getByText("2020–21").closest("li");
+  expect(within(row).getByText("789")).toBeVisible();
+  expect(chart.getByText("789 mm")).toBeVisible();
+  expect(chart.getByRole("link", {name: /Table 4/})).toHaveAttribute("href", "https://doi.org/10.1016/j.agwat.2026.110521");
+});
+
+test("the homepage research tools link opens both full maps and their interactive atlases", () => {
+  window.history.replaceState({}, "", "/");
+  render(<App />);
+  fireEvent.click(screen.getByRole("link", {name: "View details"}));
+  const section = screen.getByRole("region", {name: "Atlases and research software"});
+  expect(section).toHaveFocus();
+  const maps = within(section);
+  const base = "https://samsundarsingh-22.github.io/";
+  for (const [name, path, file, anchor] of [
+    ["India", "india-water-research-atlas/", "current_commands.png", "#atlas"],
+    ["Friant", "friant-water-research-atlas/", "study-area.png", "#map"],
+  ]) {
+    expect(maps.getByRole("link", {name: new RegExp("Open full-size map: .*" + name)}))
+      .toHaveAttribute("href", base + path + "assets/" + file);
+    expect(maps.getByRole("link", {name: "Explore the " + name + " atlas"}))
+      .toHaveAttribute("href", base + path + anchor);
+  }
+});
+
 test("reviewed manuscripts are not listed as published", () => {
   window.history.replaceState({}, "", "/publications/");
   render(<App />);

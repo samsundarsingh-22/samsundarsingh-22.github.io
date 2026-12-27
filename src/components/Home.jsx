@@ -44,7 +44,7 @@ export default function Home() {
         <div className="portrait"><img src="/sam-sundar-singh-e.jpeg" alt="Sam Sundar Singh E at the Indian Institute of Science" fetchPriority="high" /></div>
       </div>
     </div>
-    <section className="wrap section">
+    <section className="wrap section" id="research" tabIndex="-1" aria-label="Featured research">
       <Heading to="/research" label="All research">Featured research</Heading>
       <div className="features">{features.map(([scene, area, name, question, id]) =>
         <Link key={id} className="feature" to={"/research#"+id}>

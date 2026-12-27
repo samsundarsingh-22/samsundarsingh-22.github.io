@@ -1,0 +1,105 @@
+.research-page { padding-top: 32px; }
+.research-page .jump { margin-bottom: 28px; }
+.research-page figure { margin: 0; min-width: 0; }
+.research-page figure img { display: block; width: 100%; height: auto; }
+.research-page figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.pennaiyar, .research-atlases {
+  padding-block: clamp(32px, 4vw, 54px);
+  border-top: 1px solid var(--line);
+}
+.basin-study, .nexus-study, .atlas-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 32px 6%;
+  align-items: start;
+}
+.basin-study h2 { margin: 12px 0 20px; }
+.basin-study .button, .nexus-study details { margin-top: 20px; }
+.nexus-study {
+  margin-top: 44px;
+  grid-template-columns: 30% minmax(0, 1fr);
+  align-items: center;
+}
+.nexus-study img { border-radius: 12px; }
+.nexus-study h3 { margin-bottom: 10px; }
+.nexus-study summary { padding-block: 14px; font-size: 1rem; }
+.rain-plot {
+  padding: clamp(18px, 2.45vw, 32px);
+  background: var(--soft);
+  border-radius: 15px;
+  border: 1px solid var(--line);
+}
+.rain-controls, .rain-bars li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.rain-controls {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 18px 0 24px;
+}
+.rain-controls label { position: relative; max-width: 100%; }
+.rain-controls select {
+  appearance: none;
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 36px 8px 12px;
+  background: white;
+  border-radius: 7px;
+  border: 1px solid #91a8c6;
+  color: var(--navy);
+  cursor: pointer;
+}
+.rain-controls select:focus-visible { outline: 3px solid #057fa1; outline-offset: 3px; }
+.rain-controls svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.rain-bars { font-variant-numeric: tabular-nums; }
+.rain-bars li + li { margin-top: 14px; }
+.rain-bars strong { width: 5ch; text-align: right; }
+.rain-track { flex: 1; background: #dee8f5; height: 15px; }
+.rain-track, .rain-track span { border-radius: 0 4px 4px 0; }
+.rain-track span { display: block; height: 100%; background: #2463c2; }
+.rain-track .driest { background: #b25621; }
+.rain-plot p { margin-top: 24px; padding-top: 16px; border-top: 1px solid #cfdded; color: var(--ink); text-wrap: pretty; }
+.rainfall a { text-decoration: underline; text-underline-offset: 3px; }
+.atlas-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 4%; margin-bottom: 36px; align-items: stretch; }
+.atlas-pair figure, .atlas-pair figcaption { display: flex; flex-direction: column; }
+.map-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 15px;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  cursor: zoom-in;
+}
+.map-preview:hover { border-color: var(--blue); }
+.atlas-pair .map-preview img { height: clamp(300px, 34vw, 425px); object-fit: contain; }
+.map-preview span {
+  justify-self: end;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.map-preview svg { margin-right: 4px; }
+.atlas-pair figcaption { flex: 1; margin-top: 18px; font-size: 1rem; }
+.atlas-pair p { margin-block: 8px 16px; line-height: 1.65; }
+.atlas-pair .text-link { align-self: flex-start; margin-top: auto; min-height: 40px; }
+.atlas-pair .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 800px) {
+  .basin-study, .atlas-pair { grid-template-columns: minmax(0, 1fr); }
+  .nexus-study { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 32px; }
+  .nexus-study figure { max-width: 460px; }
+  .atlas-pair .map-preview img { height: auto; max-height: 480px; }
+  .map-preview { padding: 12px; }
+  .research-page .jump { gap: 12px 18px; }
+}
