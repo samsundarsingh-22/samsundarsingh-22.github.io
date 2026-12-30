@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import { FiCalendar, FiClock, FiLink, FiPause, FiPlay } from "react-icons/fi";
+import { FiCalendar, FiClock, FiLink, FiMaximize2, FiPause, FiPlay } from "react-icons/fi";
 import { HiOutlineSpeakerphone } from "react-icons/hi";
 import { dateOf, entries, timeline } from "../events";
 import { Contours } from "./Shared";
@@ -37,18 +37,19 @@ function useTimeline() {
 function Schedule({item}) {
   const date = new Date(dateOf(item));
   return <time className="defence-time" dateTime={dateOf(item)}>
-    <span><FiCalendar aria-hidden="true" />{longDate.format(date)}</span>{" "}
-    <span><FiClock aria-hidden="true" />{timeLabel(date)}</span>
+    <span><FiCalendar aria-hidden="true" />{item.startsAt ? longDate.format(date) : "Posted " + shortDate.format(date)}</span>
+    {item.startsAt && <>{" "}<span><FiClock aria-hidden="true" />{timeLabel(date)}</span></>}
   </time>;
 }
 
 function Marquee({items}) {
   const [paused, setPaused] = useState(false);
+  const preview = items.length === 1 && items[0].image;
   const message = items.map(item => {
     const date = new Date(dateOf(item));
     return <div key={item.id} className="news-message">
       <strong>{item.headline || item.title}</strong>
-      <span>{shortDate.format(date)} at {timeLabel(date)}</span>
+      {item.startsAt && <span>{shortDate.format(date)} at {timeLabel(date)}</span>}
       <span>{item.summary}</span>
       {item.venue && <span>{item.venue}</span>}
       {item.note && <strong>{item.note}</strong>}
@@ -56,6 +57,9 @@ function Marquee({items}) {
   });
 
   return <div className="news-marquee">
+    {preview && <Link className="news-preview" to={eventUrl(items[0])} aria-label={items[0].title}>
+      <img {...preview} alt="" />
+    </Link>}
     <div className="news-window">
       <div className="news-track" style={{animationPlayState: paused ? "paused" : undefined,
         animationDuration: 46 * items.length + "s"}}>
@@ -103,8 +107,13 @@ function Entry({item}) {
       : <div className="entry-body">
           <Schedule item={item} />
           {item.venue && <p><strong>{item.venue}</strong></p>}
+          {item.headline && <p><strong>{item.headline}</strong></p>}
           <p>{item.summary}</p>
           {item.body?.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+          {item.image && <a className="entry-image" href={item.image.src} target="_blank" rel="noreferrer">
+            <img {...item.image} alt={item.image.alt} />
+            <span className="text-link"><FiMaximize2 aria-hidden="true" /> Open full-size image</span>
+          </a>}
           {item.note && <p><strong>{item.note}</strong></p>}
         </div>}
   </article>;

@@ -3,6 +3,20 @@
 // the archive; the homepage removes them 24 hours after the event or publication.
 export const entries = [
   {
+    id: "phd-defence-photos",
+    title: "PhD defence in photos",
+    publishedAt: "2026-12-30T22:46:00+05:30",
+    headline: "I defended my PhD thesis at IISc Bengaluru on 28 December 2026.",
+    summary: "I studied how water and energy use relate to crop production in the Pennaiyar River Basin and whether irrigation charges could be based on the volume of water used.",
+    image: {
+      src: "/photos/iisc-phd-defence.jpg",
+      alt: "Sam Sundar Singh E presenting his doctoral research at IISc, with group photos at the Department of Management Studies and maps of the Pennaiyar River Basin.",
+      width: 1080,
+      height: 1350,
+    },
+    linkLabel: "View collage",
+  },
+  {
     id: "phd-defence",
     title: "PhD defence",
     publishedAt: "2026-12-22T20:25:00+05:30",

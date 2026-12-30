@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import App from "./App";
+import { entries } from "./events";
 import pages from "./pages.json";
 
 beforeAll(() => {
@@ -69,6 +70,32 @@ test("the homepage expires on an open tab at 11 am IST but the archive remains",
   expect(screen.getByRole("heading", {level: 1, name: "News & Events"})).toBeVisible();
   expect(screen.getByText("Open oral presentation")).toBeVisible();
   expect(screen.getByText("Abstract")).toBeVisible();
+});
+
+test("the defence collage gets its own 24 hours in the marquee and stays in the archive", () => {
+  const news = entries.find(item => item.id === "phd-defence-photos");
+  jest.useFakeTimers();
+  jest.setSystemTime(Date.parse(news.publishedAt) - 1000);
+  window.history.replaceState({}, "", "/");
+  render(<App />);
+  expect(screen.queryByText("News and updates")).toBeNull();
+  act(() => jest.advanceTimersByTime(1000));
+  const box = screen.getByRole("region", {name: "News and updates"});
+  expect(box).toHaveTextContent("Posted 30 December 2026");
+  expect(box.querySelector(".news-track")).toHaveTextContent("IISc Bengaluru on 28 December 2026");
+  expect(box).not.toHaveTextContent(/All are welcome|p\.m\. IST/);
+  expect(within(box).getByRole("link", {name: "View collage"})).toHaveAttribute("href", "/events/#phd-defence-photos");
+  const preview = within(box).getByRole("link", {name: "PhD defence in photos"});
+  expect(preview.querySelector("img")).toHaveAttribute("src", "/photos/iisc-phd-defence.jpg");
+  act(() => jest.advanceTimersByTime(86400000 - 1));
+  expect(box).toBeVisible();
+  act(() => jest.advanceTimersByTime(1));
+  expect(screen.queryByText("News and updates")).toBeNull();
+  fireEvent.click(screen.getByRole("link", {name: "News & Events"}));
+  const post = screen.getByRole("article", {name: "PhD defence in photos"});
+  const photo = within(post).getByRole("img", {name: /Sam Sundar Singh E presenting/});
+  expect(photo.closest("a")).toHaveAttribute("href", photo.getAttribute("src"));
+  expect(screen.getByText("Open oral presentation")).toBeVisible();
 });
 
 test("the original defence link redirects to the full permanent invitation after expiry", () => {
